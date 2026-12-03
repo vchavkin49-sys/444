@@ -5,14 +5,13 @@ export const options = {
   vus: 5,
   duration: '10s',
   thresholds: {
-    checks: ['rate==1.0'],            // 100% проверок должны пройти
-    http_req_failed: ['rate==0.0'],   // 0% ошибок сети
-    http_req_duration: ['p(95)<1500'], // 95% ответов быстрее 1500 мс
+    checks: ['rate==1.0'],
+    http_req_failed: ['rate==0.0'],
+    http_req_duration: ['p(95)<1500'],
   },
 };
 
 export default function () {
-  // ВАЖНО: замените на адрес своего сайта на GitHub Pages
   const res = http.get('https://vchavkin49-sys.github.io/444/', { headers: { 'Cache-Control': 'no-cache' } });
 
   check(res, {
