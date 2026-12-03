@@ -13,7 +13,7 @@ export const options = {
 
 export default function () {
   // ВАЖНО: замените на адрес своего сайта на GitHub Pages
-  const res = http.get('https://vchavkin49-sys.github.io/444/');
+  cconst res = http.get('https://vchavkin49-sys.github.io/444/', { headers: { 'Cache-Control': 'no-cache' } });
 
   check(res, {
     'статус ответа 200 OK': (r) => r.status === 200,
